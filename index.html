@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Billing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-copy">
+      <span class="hero-kicker">South Indian Kitchen</span>
+      <h1>Restaurant Billing Desk</h1>
+      <p>Tap menu items to instantly add them to cart and bill.</p>
+    </div>
+    <div class="hero-actions">
+      <button id="printBillBtn" class="btn secondary">Print Bill</button>
+      <button id="clearCartBtn" class="btn danger">Clear Cart</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel" id="menuSection">
+      <div class="panel-title-row">
+        <h2>Menu</h2>
+      </div>
+      <div id="menuGrid" class="menu-grid"></div>
+    </section>
+
+    <section class="panel" id="billSection">
+      <div class="panel-title-row">
+        <h2>Current Bill</h2>
+        <div class="bill-meta">
+          <span id="billNoTag"></span>
+          <span id="billDateTag"></span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Price</th>
+              <th>Line Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="billBody"></tbody>
+        </table>
+      </div>
+      <div class="bill-summary">
+        <div><strong>Subtotal:</strong> <span id="subtotal">0.00</span></div>
+        <div class="grand"><strong>Grand Total:</strong> <span id="grandTotal">0.00</span></div>
+      </div>
+      <div class="bill-actions">
+        <button id="payNowBtn" class="btn primary">Pay Now (QR)</button>
+      </div>
+    </section>
+
+    <section class="panel" id="manageSection">
+      <h2>Manage Menu (CRUD)</h2>
+      <form id="menuForm" class="menu-form">
+        <input type="hidden" id="editItemId" />
+        <label>
+          Name
+          <input type="text" id="itemName" required />
+        </label>
+        <label>
+          Price
+          <input type="number" id="itemPrice" min="1" step="0.01" required />
+        </label>
+        <label>
+          Image URL
+          <input type="url" id="itemImage" placeholder="https://..." />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="saveItemBtn">Add Item</button>
+          <button type="button" class="btn secondary" id="cancelEditBtn">Cancel</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Image</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="menuTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="reportSection">
+      <div class="panel-title-row">
+        <h2>Monthly Sales Report</h2>
+        <div class="report-filter" aria-label="Monthly report filter">
+          <label for="reportMonth">Month</label>
+          <select id="reportMonth">
+            <option value="01">Jan</option>
+            <option value="02">Feb</option>
+            <option value="03">Mar</option>
+            <option value="04">Apr</option>
+            <option value="05">May</option>
+            <option value="06">Jun</option>
+            <option value="07">Jul</option>
+            <option value="08">Aug</option>
+            <option value="09">Sep</option>
+            <option value="10">Oct</option>
+            <option value="11">Nov</option>
+            <option value="12">Dec</option>
+          </select>
+          <label for="reportYear">Year</label>
+          <select id="reportYear"></select>
+        </div>
+      </div>
+      <div class="report-cards">
+        <div class="report-card">
+          <span>Bills Paid</span>
+          <strong id="reportBills">0</strong>
+        </div>
+        <div class="report-card">
+          <span>Revenue</span>
+          <strong id="reportRevenue">0.00</strong>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Bills</th>
+              <th>Revenue</th>
+            </tr>
+          </thead>
+          <tbody id="reportTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="qrDialog">
+    <h3>Scan to Pay</h3>
+    <p>Scan this QR and click Complete Payment after receiving amount.</p>
+    <img id="qrImage" alt="Payment QR code" />
+    <div class="bill-summary compact">
+      <div><strong>Amount:</strong> <span id="payAmount">0.00</span></div>
+    </div>
+    <div class="dialog-actions">
+      <button id="completePaymentBtn" class="btn primary">Complete Payment</button>
+      <button id="closeQrBtn" class="btn secondary">Close</button>
+    </div>
+  </dialog>
+
+  <template id="printTemplate">
+    <div class="print-bill">
+      <h2>Restaurant Bill</h2>
+      <p id="printBillNo"></p>
+      <p id="printDate"></p>
+      <table id="printTable"></table>
+      <p id="printSubtotal"></p>
+      <p id="printTax"></p>
+      <h3 id="printGrand"></h3>
+      <p>Thank you. Visit again.</p>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
